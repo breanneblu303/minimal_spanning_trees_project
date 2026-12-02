@@ -46,7 +46,7 @@ def draw_graph(ax, n, edges, positions, tree_edges=(), current=None, labels=None
                 color="red" if in_tree else "lightgray",
                 linewidth=3 if in_tree else 1, zorder=1)
         # Write the weight at the middle of the edge.
-        ax.text((x1 + x2) / 2, (y1 + y2) / 2, str(w), fontsize=7,
+        ax.text((x1 + x2) / 2, (y1 + y2) / 2, f"{w:g}", fontsize=7,
                 color="black" if in_tree else "gray", zorder=3)
 
     # --- Highlight the newest edge in green, on top of the red one ---
@@ -95,7 +95,7 @@ def animate_prim(n, edges, positions, steps, labels=None, interval=1000, save_as
         draw_graph(ax, n, edges, positions, tree, current, labels)
         # Title shows the step number and the running total weight.
         ax.set_title(f"Prim's algorithm: step {frame}/{len(added)}   "
-                     f"total weight = {sum(w for _, _, w in tree)}")
+                     f"total weight = {sum(w for _, _, w in tree): g}")
 
     # frames = len(added) + 1 so we also get the starting frame with no edges.
     # repeat=False stops after the last step instead of looping.
@@ -125,33 +125,5 @@ def plot_runtimes(sizes, times_by_name, title="Running time of Prim's algorithm"
     ax.set_ylabel("time (seconds)")
     ax.set_title(title)
     ax.legend()   # show which line is which algorithm
-    plt.show()
+    plt.show() 
 
-
-# ---------------- fake data for testing (Ghana network) ----------------
-# Everything below only runs when you type "python visualize.py".
-# It does not run when another file does "from visualize import ...".
-if __name__ == "__main__":
-    # Vertex 0 = A = Takoradi, 1 = B = Cape Coast, 2 = C = Accra, and so on.
-    names = list("ABCDEFGHIJ")
-    n = 10
-
-    # Every road in the paper's distance matrix, as (u, v, km). A-F is 305
-    # (the paper's matrix also shows 105 once, which is a typo).
-    edges = [(0,1,84),(0,5,305),(0,6,436),(1,2,145),(1,5,222),(2,3,166),
-             (2,4,85),(2,5,272),(3,4,135),(3,5,336),(3,8,504),(3,9,567),
-             (4,5,200),(5,6,130),(5,8,382),(6,7,375),(7,8,314),(7,9,275),(8,9,161)]
-
-    # Rough pixel coordinates read off Figure 2 of the paper.
-    # y is negated because pictures count y downward but plots count it upward.
-    raw = [(307,577),(391,577),(521,561),(634,497),(536,484),
-           (410,418),(306,355),(364,179),(548,240),(585,145)]
-    positions = [(x, -y) for x, y in raw]
-
-    # Hand-typed step log: the order Prim picks edges starting from vertex 0.
-    # Replace this with the real output of prim.py when it is ready.
-    steps = [("add_edge",0,1,84),("add_edge",1,2,145),("add_edge",2,4,85),
-             ("add_edge",4,3,135),("add_edge",4,5,200),("add_edge",5,6,130),
-             ("add_edge",6,7,375),("add_edge",7,9,275),("add_edge",9,8,161)]
-
-    anim = animate_prim(n, edges, positions, steps, labels=names, save_as="prim.gif")
