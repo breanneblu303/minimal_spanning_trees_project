@@ -1,4 +1,4 @@
-from make_input import load_ghana_pipeline
+from make_input import load_ghana_pipeline , random_graph
 from prim import prim
 from visualize import animate_prim
 
@@ -7,3 +7,9 @@ names = list("ABCDEFGHIJ")
 mst_edges, total, steps = prim(n, edges)
 print(total)   # should print 1590.0
 anim = animate_prim(n, edges, positions, steps, labels=names, save_as="prim.gif")
+
+
+n, edges, positions = random_graph(29, .05, 0,100.0)
+name = list("ABCEDFGHIJKLONOPQRSTUVWXYZ1234")
+mst_edges, total, steps = prim(n,edges)
+anim = animate_prim(n, edges, positions, steps, labels=names, save_as="prim1.gif")
